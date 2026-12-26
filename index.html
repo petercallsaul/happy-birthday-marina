@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Happy Birthday, Miss Marina</title>
+    <meta
+      name="description"
+      content="A quiet celebration of light, smoked glass, and gratitude for Miss Marina."
+    />
+    <meta name="theme-color" content="#0b0806" />
+    <meta property="og:title" content="Happy Birthday, Miss Marina" />
+    <meta
+      property="og:description"
+      content="A 3D light-fibre and smoked-glass birthday tribute dedicated to Miss Marina."
+    />
+    <meta property="og:type" content="website" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #0b0806;
+        color: #f5f0e8;
+      }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Empty live region mounted early for screen reader announcements -->
+    <div id="live-region" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Fixed 3D WebGL stage shared across all five chapters -->
+    <div id="stage" aria-hidden="true">
+      <canvas id="webgl-canvas"></canvas>
+      <div class="stage-vignette"></div>
+      <div class="stage-grain"></div>
+    </div>
+
+    <!-- Persistent minimal top navigation (never inside a transformed ancestor) -->
+    <header class="hud-top">
+      <button type="button" class="brand-link" id="brand-home" aria-label="Return to top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Miss Marina</span>
+      </button>
+
+      <div class="hud-top-actions">
+        <button
+          type="button"
+          class="hud-control"
+          id="skip-intro"
+          aria-label="Skip opening animation"
+        >
+          <span>Skip intro</span>
+        </button>
+
+        <button
+          type="button"
+          class="hud-control"
+          id="sound-toggle"
+          aria-pressed="false"
+          aria-label="Enable gentle music box audio"
+        >
+          <svg
+            id="sound-icon-off"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M11 5L6 9H2v6h4l5 4V5z" />
+            <line x1="22" y1="9" x2="16" y2="15" />
+            <line x1="16" y1="9" x2="22" y2="15" />
+          </svg>
+          <svg
+            id="sound-icon-on"
+            class="is-hidden"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M11 5L6 9H2v6h4l5 4V5z" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+            <path d="M19 5a10 10 0 0 1 0 14" />
+          </svg>
+          <span id="sound-label">Sound off</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Scroll-driven chapter overlays (fixed viewport layer, controlled by story progress) -->
+    <div id="chapter-layer" class="chapter-layer">
+      <!-- Chapter 1: Opening -->
+      <section class="chapter chapter--opening is-active" data-chapter="0" aria-label="Birthday opening">
+        <div class="chapter-inner opening-layout">
+          <div class="opening-copy">
+            <h1 class="display-xl opening-title">
+              <span class="mask-line"><span class="mask-inner">Happy Birthday,</span></span>
+              <span class="mask-line"><span class="mask-inner"><em>Miss Marina</em></span></span>
+            </h1>
+            <p class="lead-copy opening-sub">
+              Light, glass, and gratitude for a teacher whose patience stays with us long after class ends.
+            </p>
+            <div class="opening-actions">
+              <button type="button" class="btn-primary" id="begin-journey">
+                Begin the tribute
+              </button>
+              <button type="button" class="btn-ghost" id="jump-cake">
+                Jump to the candle
+              </button>
+            </div>
+          </div>
+
+          <div class="scroll-cue" aria-hidden="true">
+            <span class="mono-label">Scroll</span>
+            <span class="scroll-cue-line"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter 2: The Hourglass Tribute -->
+      <section class="chapter chapter--tribute" data-chapter="1" aria-label="A tribute of gratitude">
+        <div class="chapter-inner tribute-layout">
+          <div class="tribute-copy">
+            <h2 class="display-lg">
+              For every hard lesson<br />
+              made <em>possible.</em>
+            </h2>
+            <p class="body-copy">
+              Time moves quickly across a school year, yet a calm explanation and steady encouragement last far longer than any syllabus.
+            </p>
+            <dl class="tribute-ledger">
+              <div class="tribute-row">
+                <dt>Patience</dt>
+                <dd>Room to ask the second question without hesitation.</dd>
+              </div>
+              <div class="tribute-row">
+                <dt>Clarity</dt>
+                <dd>Turning tangled ideas into steps anyone can walk through.</dd>
+              </div>
+              <div class="tribute-row">
+                <dt>Care</dt>
+                <dd>Noticing the quiet effort behind every finished page.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter 3: Smoked-Glass Tribute Shards -->
+      <section class="chapter chapter--glass" data-chapter="2" aria-label="Smoked-glass tribute letters">
+        <div class="chapter-inner glass-layout">
+          <div class="glass-header" id="glass-intro-ui">
+            <h2 class="display-md">Four notes behind the glass.</h2>
+            <p class="body-copy">
+              Move across the panes to catch the brass sheen. Break them open to read each dedication.
+            </p>
+            <div class="glass-actions">
+              <button type="button" class="btn-primary" id="shatter-btn">
+                Open the letters
+              </button>
+            </div>
+          </div>
+
+          <div class="letters-reveal" id="letters-reveal" aria-hidden="true">
+            <div class="letters-grid">
+              <article class="letter-item">
+                <h3 class="letter-title">Steady Guidance</h3>
+                <p class="letter-body">
+                  Thank you for never mistaking a slow start for a lack of promise. Your patience turns uncertainty into focus.
+                </p>
+              </article>
+              <article class="letter-item">
+                <h3 class="letter-title">Clear Thinking</h3>
+                <p class="letter-body">
+                  You teach people how to see the structure inside a problem, not merely which answer to memorize for a test.
+                </p>
+              </article>
+              <article class="letter-item">
+                <h3 class="letter-title">Quiet Kindness</h3>
+                <p class="letter-body">
+                  The warmth you bring into a classroom changes the whole room before the first sentence is even written on the board.
+                </p>
+              </article>
+              <article class="letter-item">
+                <h3 class="letter-title">Lasting Mark</h3>
+                <p class="letter-body">
+                  Long after grades are filed away, the confidence you helped build keeps showing up in work and in life.
+                </p>
+              </article>
+            </div>
+            <div class="letters-footer">
+              <button type="button" class="btn-ghost" id="reassemble-btn">
+                Reassemble glass
+              </button>
+              <button type="button" class="btn-primary" id="letters-next-btn">
+                Make a wish
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter 4: 3D Birthday Cake & Interactive Candle -->
+      <section class="chapter chapter--cake" data-chapter="3" aria-label="Birthday cake and candle wish">
+        <div class="chapter-inner cake-layout">
+          <div class="cake-header">
+            <h2 class="display-md" id="cake-heading">
+              Close your eyes and <em>make a wish.</em>
+            </h2>
+            <p class="body-copy" id="cake-subcopy">
+              Hold or press the button below, or tap the candle flame directly, to send up a shower of golden sparks.
+            </p>
+          </div>
+
+          <div class="cake-controls">
+            <div class="breath-meter" aria-hidden="true">
+              <div class="breath-meter-fill" id="breath-meter-fill"></div>
+            </div>
+            <div class="cake-btn-row">
+              <button type="button" class="btn-primary btn-wish" id="wish-btn">
+                Make a wish
+              </button>
+              <button type="button" class="btn-ghost is-hidden" id="relight-btn">
+                Relight candle
+              </button>
+            </div>
+            <p class="mono-caption" id="cake-status">
+              Press and hold, click, or press Space.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter 5: Radial Iris & Local Wish Wall -->
+      <section class="chapter chapter--wishes" data-chapter="4" aria-label="Wish wall and closing dedication">
+        <div class="chapter-inner wishes-layout">
+          <div class="wishes-heading-col">
+            <h2 class="display-lg">
+              Another bright year,<br />
+              <em>Miss Marina.</em>
+            </h2>
+            <p class="signature-line">With gratitude and warmest wishes.</p>
+            <p class="privacy-note">
+              Notes added here stay privately in this browser.
+            </p>
+
+            <form id="wish-form" class="wish-form" novalidate>
+              <div class="field-group">
+                <label class="field-label" for="wish-name">Your name</label>
+                <input
+                  id="wish-name"
+                  name="name"
+                  type="text"
+                  maxlength="48"
+                  autocomplete="name"
+                  placeholder="A student, colleague, or friend"
+                  aria-describedby="wish-name-error"
+                />
+                <span class="field-error" id="wish-name-error" role="alert"></span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="wish-message">Birthday note</label>
+                <textarea
+                  id="wish-message"
+                  name="message"
+                  rows="3"
+                  maxlength="240"
+                  placeholder="Write a short note for Miss Marina"
+                  aria-describedby="wish-message-error"
+                ></textarea>
+                <div class="field-meta">
+                  <span class="field-error" id="wish-message-error" role="alert"></span>
+                  <span class="mono-caption tabular" id="wish-char-count">0 / 240</span>
+                </div>
+              </div>
+
+              <div class="wish-form-actions">
+                <button type="submit" class="btn-primary">Leave a note</button>
+                <button type="button" class="btn-ghost" id="replay-all">
+                  Replay from start
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="wishes-list-col">
+            <div class="wishes-list-head">
+              <span class="mono-label">Saved notes</span>
+              <span class="mono-caption tabular" id="wish-count">3</span>
+            </div>
+            <ul id="wish-list" class="wish-list" aria-label="Birthday notes"></ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Scroll track providing continuous vertical timeline for Lenis + ScrollTrigger -->
+    <main id="track" aria-hidden="true">
+      <div class="track-stop" data-stop="0"></div>
+      <div class="track-stop" data-stop="1"></div>
+      <div class="track-stop" data-stop="2"></div>
+      <div class="track-stop" data-stop="3"></div>
+      <div class="track-stop" data-stop="4"></div>
+    </main>
+
+    <!-- Locked bottom-right chapter pager -->
+    <nav class="chapter-pager" aria-label="Chapter navigation">
+      <button type="button" class="pager-btn" id="pager-prev" aria-label="Previous chapter">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+      </button>
+      <span class="pager-readout tabular" id="pager-readout">1 / 5</span>
+      <button type="button" class="pager-btn" id="pager-next" aria-label="Next chapter">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Non-blocking Undo Toast -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+      <span id="toast-text"></span>
+      <button type="button" id="toast-undo" class="toast-undo" hidden>Undo</button>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
