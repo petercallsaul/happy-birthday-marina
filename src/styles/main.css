@@ -249,12 +249,11 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: linear-gradient(
-      to right,
-      rgba(11, 8, 6, 0.92) 0%,
-      rgba(11, 8, 6, 0.78) 48%,
-      rgba(11, 8, 6, 0.3) 76%,
-      rgba(11, 8, 6, 0.14) 100%
+    background: radial-gradient(
+      ellipse 62% 62% at 50% 50%,
+      rgba(11, 8, 6, 0.88) 0%,
+      rgba(11, 8, 6, 0.42) 60%,
+      rgba(11, 8, 6, 0) 100%
     );
   }
 
@@ -295,15 +294,44 @@
     pointer-events: none;
   }
 
-  .wishes-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    gap: clamp(32px, 5vw, 84px);
-    align-items: start;
-    max-height: calc(100dvh - var(--hud-h) - 104px - var(--safe-top) - var(--safe-bottom));
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    padding-right: 4px;
+  .closing-message-layout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100%;
+    text-align: center;
+  }
+
+  .closing-message-card {
+    max-width: 780px;
+    padding: clamp(20px, 4vw, 40px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .closing-message-title {
+    text-wrap: balance;
+  }
+
+  .closing-message-sub {
+    margin-top: 24px;
+    text-align: center;
+  }
+
+  .closing-signature {
+    margin-top: 28px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent-bright);
+  }
+
+  .closing-actions {
+    margin-top: 36px;
+    display: flex;
+    justify-content: center;
   }
 }
 
@@ -993,7 +1021,20 @@
     }
 
     .chapter--wishes::before {
-      background: rgba(11, 8, 6, 0.86);
+      background: radial-gradient(
+        ellipse 82% 62% at 50% 50%,
+        rgba(11, 8, 6, 0.9) 0%,
+        rgba(11, 8, 6, 0.35) 68%,
+        rgba(11, 8, 6, 0) 100%
+      );
+    }
+
+    .closing-message-card {
+      padding: 16px 8px;
+    }
+
+    .closing-actions {
+      margin-top: 28px;
     }
 
     .opening-layout {

@@ -5,7 +5,6 @@ import Lenis from "lenis";
 import { MusicBoxAudio } from "./audio/musicBox";
 import { BirthdayExperience } from "./scene/experience";
 import { clamp } from "./scene/math";
-import { initWishWall } from "./wishWall";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -17,7 +16,7 @@ const CHAPTER_NAMES = [
   "A tribute of gratitude",
   "Smoked-glass letters",
   "Birthday cake and candle",
-  "Wish wall",
+  "A message from Pedri",
 ] as const;
 
 function getChapterFromProgress(p: number): number {
@@ -147,8 +146,6 @@ function bootstrap(): void {
     onCandleClick: () => triggerExtinguish(),
     onGlassClick: () => setLettersOpen(true),
   });
-
-  const wishWall = initWishWall(announce);
 
   // Smooth scrolling via Lenis (strictly disabled when reduced-motion is preferred)
   let lenis: Lenis | null = null;
@@ -383,7 +380,6 @@ function bootstrap(): void {
     reducedMotionQuery.removeEventListener("change", handleMotionChange);
     gsapCtx.revert();
     stopLenis();
-    wishWall.dispose();
     audio.dispose();
     experience.dispose();
   });

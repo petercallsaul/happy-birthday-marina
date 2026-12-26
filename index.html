@@ -248,65 +248,23 @@
         </div>
       </section>
 
-      <!-- Chapter 5: Radial Iris & Local Wish Wall -->
-      <section class="chapter chapter--wishes" data-chapter="4" aria-label="Wish wall and closing dedication">
-        <div class="chapter-inner wishes-layout">
-          <div class="wishes-heading-col">
-            <h2 class="display-lg">
-              Another bright year,<br />
-              <em>Miss Marina.</em>
+      <!-- Chapter 5: Closing Message from Pedri -->
+      <section class="chapter chapter--wishes" data-chapter="4" aria-label="A message from Pedri">
+        <div class="chapter-inner closing-message-layout">
+          <div class="closing-message-card">
+            <h2 class="display-xl closing-message-title">
+              Made with love<br />
+              <em>for the Miss.</em>
             </h2>
-            <p class="signature-line">With gratitude and warmest wishes.</p>
-            <p class="privacy-note">
-              Notes added here stay privately in this browser.
+            <p class="lead-copy closing-message-sub">
+              Another bright year, Miss Marina.
             </p>
-
-            <form id="wish-form" class="wish-form" novalidate>
-              <div class="field-group">
-                <label class="field-label" for="wish-name">Your name</label>
-                <input
-                  id="wish-name"
-                  name="name"
-                  type="text"
-                  maxlength="48"
-                  autocomplete="name"
-                  placeholder="A student, colleague, or friend"
-                  aria-describedby="wish-name-error"
-                />
-                <span class="field-error" id="wish-name-error" role="alert"></span>
-              </div>
-
-              <div class="field-group">
-                <label class="field-label" for="wish-message">Birthday note</label>
-                <textarea
-                  id="wish-message"
-                  name="message"
-                  rows="3"
-                  maxlength="240"
-                  placeholder="Write a short note for Miss Marina"
-                  aria-describedby="wish-message-error"
-                ></textarea>
-                <div class="field-meta">
-                  <span class="field-error" id="wish-message-error" role="alert"></span>
-                  <span class="mono-caption tabular" id="wish-char-count">0 / 240</span>
-                </div>
-              </div>
-
-              <div class="wish-form-actions">
-                <button type="submit" class="btn-primary">Leave a note</button>
-                <button type="button" class="btn-ghost" id="replay-all">
-                  Replay from start
-                </button>
-              </div>
-            </form>
-          </div>
-
-          <div class="wishes-list-col">
-            <div class="wishes-list-head">
-              <span class="mono-label">Saved notes</span>
-              <span class="mono-caption tabular" id="wish-count">3</span>
+            <p class="closing-signature">From Pedri</p>
+            <div class="closing-actions">
+              <button type="button" class="btn-ghost" id="replay-all">
+                Replay from start
+              </button>
             </div>
-            <ul id="wish-list" class="wish-list" aria-label="Birthday notes"></ul>
           </div>
         </div>
       </section>
@@ -335,12 +293,6 @@
         </svg>
       </button>
     </nav>
-
-    <!-- Non-blocking Undo Toast -->
-    <div id="toast" class="toast" role="status" aria-live="polite" hidden>
-      <span id="toast-text"></span>
-      <button type="button" id="toast-undo" class="toast-undo" hidden>Undo</button>
-    </div>
 
     <script type="module" src="/src/main.ts"></script>
   </body>
